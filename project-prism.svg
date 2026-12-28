@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" aria-label="Ilustración abstracta de redes y vigilancia">
+ <defs><radialGradient id="bg"><stop stop-color="#143a44"/><stop offset="1" stop-color="#071019"/></radialGradient><pattern id="grid" width="54" height="54" patternUnits="userSpaceOnUse"><path d="M0 54V0H54" fill="none" stroke="#407b84" stroke-opacity=".18"/></pattern></defs>
+ <rect width="960" height="640" fill="url(#bg)"/><rect width="960" height="640" fill="url(#grid)"/>
+ <g stroke="#49c8d7" stroke-opacity=".58" stroke-width="2" fill="none"><path d="M480 320L120 135L250 60L480 320L815 80L870 232L480 320L880 510L690 570L480 320L240 560L84 410Z"/><path d="M120 135L84 410M250 60L815 80M870 232L880 510M690 570L240 560"/><circle cx="480" cy="320" r="180" stroke-dasharray="5 9"/><circle cx="480" cy="320" r="140"/></g>
+ <g fill="#8de5e7"><circle cx="120" cy="135" r="8"/><circle cx="250" cy="60" r="8"/><circle cx="815" cy="80" r="8"/><circle cx="870" cy="232" r="8"/><circle cx="880" cy="510" r="8"/><circle cx="690" cy="570" r="8"/><circle cx="240" cy="560" r="8"/><circle cx="84" cy="410" r="8"/></g>
+ <path d="M310 320Q480 195 650 320Q480 445 310 320Z" fill="#0b1c25" stroke="#80cfda" stroke-width="3"/><circle cx="480" cy="320" r="56" fill="none" stroke="#f59e0b" stroke-width="4"/><circle cx="480" cy="320" r="24" fill="#f5d399"/>
+</svg>

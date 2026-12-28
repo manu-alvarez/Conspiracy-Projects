@@ -53,6 +53,11 @@ export default function ProjectCard({ project, index }: Props) {
       <div className="absolute inset-0 z-0 overflow-hidden rounded-2xl">
         <img
           src={project.image}
+          onError={(event) => {
+            const img = event.currentTarget;
+            const fallback = new URL(`${import.meta.env.BASE_URL}og-image.jpg`, window.location.origin).href;
+            if (img.src !== fallback) img.src = fallback;
+          }}
           alt=""
           className="w-full h-full object-cover opacity-30 scale-105"
           loading="lazy"

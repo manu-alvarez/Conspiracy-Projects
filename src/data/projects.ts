@@ -123,7 +123,7 @@ export const PROJECTS: Project[] = [
     category: 'Holographic Tech',
     icon: '📡',
     color: 'blue',
-    image: 'https://images.unsplash.com/photo-1518770660439-4636500cff5f?w=800&q=80',
+    image: '/Conspiracy-Projects/project-bluebeam.svg',
     status: 'CLASIFICADO',
     timelineYear: 1994,
     evidence: [
@@ -675,7 +675,7 @@ export const PROJECTS: Project[] = [
     category: 'Propaganda',
     icon: '🦜',
     color: 'emerald',
-    image: 'https://images.unsplash.com/photo-1504711434969-e33886168d6c?w=800&q=80',
+    image: '/Conspiracy-Projects/project-mockingbird.svg',
     status: 'DESCLASIFICADO',
     timelineYear: 1950,
     evidence: [
@@ -729,7 +729,7 @@ export const PROJECTS: Project[] = [
     category: 'Vigilancia',
     icon: '👁️‍🗨️',
     color: 'cyan',
-    image: 'https://images.unsplash.com/photo-1563986768609-322da13575f2?w=800&q=80',
+    image: '/Conspiracy-Projects/project-prism.svg',
     status: 'DESCLASIFICADO',
     timelineYear: 2007,
     evidence: [

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" aria-label="Ilustración abstracta de proyección holográfica">
+ <defs>
+  <radialGradient id="bg"><stop stop-color="#21364c"/><stop offset="1" stop-color="#080c16"/></radialGradient>
+  <linearGradient id="beam" x2="0" y2="1"><stop stop-color="#38bdf8" stop-opacity=".85"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></linearGradient>
+  <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="#547b9e" stroke-opacity=".15"/></pattern>
+ </defs>
+ <rect width="960" height="640" fill="url(#bg)"/><rect width="960" height="640" fill="url(#grid)"/>
+ <g fill="none" stroke="#66c9ef" stroke-opacity=".55" transform="translate(480 270)"><circle r="150"/><circle r="112"/><circle r="66"/><path d="M-195 0H195M0-195V195M-106-106L106 106M106-106L-106 106"/></g>
+ <path d="M480 120L250 575H710Z" fill="url(#beam)" opacity=".32"/>
+ <g stroke="#c9e6f4" stroke-width="2" fill="none"><path d="M160 430H800"/><path d="M210 480H750"/><path d="M260 530H700"/></g>
+ <ellipse cx="480" cy="555" rx="228" ry="33" fill="none" stroke="#f59e0b" stroke-opacity=".7" stroke-width="3"/>
+ <circle cx="480" cy="270" r="13" fill="#f3d9a8"/>
+</svg>

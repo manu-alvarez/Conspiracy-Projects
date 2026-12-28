@@ -1,50 +1,51 @@
-/// Service Worker for GCP — offline-first caching
-const CACHE_NAME = 'gcp-v2';
+/** GCP service worker: caches only this app and never clears sibling PWA caches. */
+const CACHE_NAME = 'gcp-v3';
+const SCOPE = new URL(self.registration.scope);
+const APP_INDEX = new URL('index.html', SCOPE).href;
 const PRECACHE = [
-  '/Conspiracy-Projects/',
-  '/Conspiracy-Projects/index.html',
-  '/Conspiracy-Projects/favicon.svg',
-  '/Conspiracy-Projects/favicon-32x32.png',
-  '/Conspiracy-Projects/apple-touch-icon.png',
-  '/Conspiracy-Projects/icon-192.png',
-  '/Conspiracy-Projects/icon-512.png',
-];
+  '', 'index.html', 'favicon.svg', 'favicon-32x32.png', 'apple-touch-icon.png',
+  'icon-192.png', 'icon-512.png', 'og-image.jpg', 'manifest.json',
+  'project-bluebeam.svg', 'project-prism.svg', 'project-mockingbird.svg',
+].map(path => new URL(path, SCOPE).href);
+const inScope = url => url.origin === SCOPE.origin && url.pathname.startsWith(SCOPE.pathname);
 
-self.addEventListener('install', (e) => {
-  e.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE))
-  );
-  self.skipWaiting();
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.addAll(PRECACHE);
+    // Precache this deployment's hashed entry points for the offline shell.
+    const html = await (await cache.match(APP_INDEX)).text();
+    const entryPoints = [...html.matchAll(/(?:src|href)=["']([^"']*\/assets\/[^"']+)["']/g)]
+      .map(match => new URL(match[1], SCOPE))
+      .filter(inScope)
+      .map(url => url.href);
+    await cache.addAll([...new Set(entryPoints)]);
+    await self.skipWaiting();
+  })());
 });
 
-self.addEventListener('activate', (e) => {
-  e.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    )
-  );
-  self.clients.claim();
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter(key => key.startsWith('gcp-') && key !== CACHE_NAME).map(key => caches.delete(key)));
+    await self.clients.claim();
+  })());
 });
 
-self.addEventListener('fetch', (e) => {
-  // Network-first for navigation, cache-first for assets
-  if (e.request.mode === 'navigate') {
-    e.respondWith(
-      fetch(e.request).catch(() => caches.match('/Conspiracy-Projects/index.html'))
-    );
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET' || !inScope(new URL(request.url))) return;
+  if (request.mode === 'navigate') {
+    // Network-first: do not pin obsolete index.html or unrelated PWA shells.
+    event.respondWith(fetch(request).catch(async () => (await caches.match(APP_INDEX, { cacheName: CACHE_NAME })) || Response.error()));
     return;
   }
-
-  e.respondWith(
-    caches.match(e.request).then((cached) => {
-      const fetched = fetch(e.request).then((response) => {
-        if (response && response.status === 200) {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(e.request, clone));
-        }
-        return response;
-      });
-      return cached || fetched;
-    })
-  );
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    const cached = await cache.match(request);
+    if (cached) return cached;
+    const response = await fetch(request);
+    if (response.ok && response.type !== 'opaque') await cache.put(request, response.clone());
+    return response;
+  })());
 });

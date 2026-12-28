@@ -157,6 +157,11 @@ export default function ProjectDetail() {
         <div className="absolute inset-0">
           <img
             src={project.image}
+            onError={(event) => {
+              const img = event.currentTarget;
+              const fallback = new URL(`${import.meta.env.BASE_URL}og-image.jpg`, window.location.origin).href;
+              if (img.src !== fallback) img.src = fallback;
+            }}
             alt=""
             className="w-full h-full object-cover opacity-15"
           />

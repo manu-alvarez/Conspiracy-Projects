@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" aria-label="Ilustración abstracta de prensa y ondas de comunicación">
+ <defs><radialGradient id="bg"><stop stop-color="#254137"/><stop offset="1" stop-color="#080f12"/></radialGradient></defs>
+ <rect width="960" height="640" fill="url(#bg)"/>
+ <g fill="none" stroke="#83b5a2" stroke-opacity=".25"><circle cx="480" cy="260" r="110"/><circle cx="480" cy="260" r="164"/><circle cx="480" cy="260" r="219"/><circle cx="480" cy="260" r="278"/></g>
+ <g transform="translate(100 130) rotate(-8 180 140)"><rect width="360" height="390" rx="7" fill="#24332d" stroke="#b6ba92" stroke-opacity=".8" stroke-width="2"/><path d="M30 33H330M30 58H330M30 85H330M30 340H330" stroke="#b7c5aa" stroke-width="7" opacity=".6"/><rect x="30" y="115" width="130" height="116" fill="#b9ac6e" opacity=".3"/><path d="M180 120H330M180 145H330M180 170H330M180 195H330M180 220H330M30 260H330M30 285H330M30 310H330" stroke="#b7c5aa" stroke-width="5" opacity=".5"/></g>
+ <g transform="translate(510 100)" fill="none" stroke="#cbdabc" stroke-width="5"><rect x="89" y="78" width="130" height="220" rx="65"/><path d="M60 210V232A94 94 0 0 0 248 232V210M154 326V390M90 390H218"/><path d="M108 150H201M108 177H201M108 204H201M108 231H201" stroke="#f59e0b" opacity=".8"/></g>
+</svg>

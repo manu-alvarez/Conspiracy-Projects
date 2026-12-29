@@ -1,7 +1,18 @@
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useState, useCallback } from 'react';
 import { ALL_PROJECTS_MAP, COLOR_MAP, PROJECTS, type MediaItem } from '../data/projects';
+import { SOURCE_REVIEW, type SourceReview } from '../data/sourceReview';
 import { useLang } from '../contexts/LangContext';
+
+function EvidenceReview({review}:{review:SourceReview|undefined}) {
+  if(!review)return null;
+  return <section className="glass-panel rounded-xl p-5 my-5 border-amber-500/20">
+    <h3 className="font-bold text-amber-400 text-sm">{review.label}</h3>
+    <p className="text-sm text-zinc-300 mt-2">{review.summary}</p>
+    {review.sources.length ? <ul className="mt-3 space-y-2">{review.sources.map(s=><li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer" className="text-xs text-amber-300 underline">{s.label} ↗</a></li>)}</ul> : <p className="text-xs text-zinc-400 mt-2">Sin fuente primaria autenticada en este dossier.</p>}
+    <p className="text-xs text-zinc-400 mt-3">Los extractos históricos del catálogo son notas de archivo sin cotejo individual; no deben considerarse transcripciones literales ni pruebas verificadas.</p>
+  </section>;
+}
 
 export default function ProjectDetail() {
   const { id } = useParams<{ id: string }>();
@@ -88,11 +99,11 @@ export default function ProjectDetail() {
 
           {/* Dossier Body */}
           <div className="prose prose-invert max-w-none mb-12">
-            <h2 className="text-xs font-mono font-bold tracking-[0.2em] text-amber-400 uppercase mb-4">
+            <EvidenceReview review={SOURCE_REVIEW[project.id]}/><h2 className="text-xs font-mono font-bold tracking-[0.2em] text-amber-400 uppercase mb-4">
               Dossier de Investigación
             </h2>
             <p className="text-zinc-200 text-base md:text-lg leading-relaxed whitespace-pre-line mb-8">
-              {project.longDescription}
+              {SOURCE_REVIEW[project.id]?.summary || project.longDescription}
             </p>
           </div>
 
@@ -114,7 +125,7 @@ export default function ProjectDetail() {
           {/* Declassified Documents */}
           <div className="space-y-6 mb-12">
             <h3 className="text-xs font-mono font-bold tracking-[0.2em] text-zinc-400 uppercase mb-4">
-              Documentos y Transcripciones
+              Notas y extractos pendientes de cotejo
             </h3>
             {project.documents.map((doc, idx) => (
               <div key={idx} className="glass-panel rounded-xl p-6">
@@ -204,7 +215,7 @@ export default function ProjectDetail() {
                   project.status === 'DESCLASIFICADO' ? 'text-blue-400 bg-blue-500/10' :
                   'text-red-400 bg-red-500/10'
                 }`}>
-                  {project.status}
+                  {SOURCE_REVIEW[project.id]?.label || 'Archivo por verificar'}
                 </span>
                 <span className="text-[10px] font-mono text-zinc-500">
                   {project.timelineYear}
@@ -218,8 +229,9 @@ export default function ProjectDetail() {
                 {project.subtitle}
               </p>
               <p className="text-sm md:text-base text-zinc-300/80 leading-relaxed max-w-2xl">
-                {project.longDescription}
+                {SOURCE_REVIEW[project.id]?.summary || project.longDescription}
               </p>
+              <EvidenceReview review={SOURCE_REVIEW[project.id]}/>
             </div>
 
             {/* Evidence sidebar */}
@@ -375,6 +387,7 @@ export default function ProjectDetail() {
         {/* ───── DOCUMENTS TAB ───── */}
         {activeTab === 'docs' && (
           <div className="space-y-4">
+            <p className="text-xs text-zinc-400">Notas del archivo sin cotejo individual; consultar fuentes originales antes de citarlas.</p>
             {project.documents.map((doc, idx) => (
               <div key={idx} className="glass-panel rounded-xl p-6">
                 <div className="flex items-center justify-between mb-3">
@@ -448,7 +461,7 @@ export default function ProjectDetail() {
                   {p.title}
                 </h4>
                 <p className="text-xs text-zinc-400 line-clamp-2 leading-relaxed">
-                  {p.description}
+                  {SOURCE_REVIEW[p.id]?.summary || p.description}
                 </p>
               </Link>
             );

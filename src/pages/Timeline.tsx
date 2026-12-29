@@ -1,3 +1,4 @@
+import { SOURCE_REVIEW } from '../data/sourceReview';
 import { Link } from 'react-router-dom';
 import { PROJECTS, COLOR_MAP } from '../data/projects';
 import { useLang } from '../contexts/LangContext';
@@ -81,11 +82,11 @@ export default function Timeline() {
                     <span
                       className={`text-[8px] font-mono font-bold px-2 py-0.5 rounded-full border ${colors.border} ${colors.text} ${colors.bg}`}
                     >
-                      {project.status}
+                      {SOURCE_REVIEW[project.id]?.label || 'Archivo por verificar'}
                     </span>
                   </div>
                   <p className="text-xs text-zinc-400 leading-relaxed line-clamp-2">
-                    {project.description}
+                    {SOURCE_REVIEW[project.id]?.summary || project.description}
                   </p>
                   <div className="flex items-center gap-2 mt-3 text-[9px] font-mono text-zinc-600">
                     <span>{project.category}</span>

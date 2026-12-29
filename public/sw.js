@@ -1,5 +1,5 @@
 /** GCP service worker: caches only this app and never clears sibling PWA caches. */
-const CACHE_NAME = 'gcp-v3';
+const CACHE_NAME = 'gcp-v4';
 const SCOPE = new URL(self.registration.scope);
 const APP_INDEX = new URL('index.html', SCOPE).href;
 const PRECACHE = [

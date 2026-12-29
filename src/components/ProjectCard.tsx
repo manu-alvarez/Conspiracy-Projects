@@ -1,5 +1,6 @@
 import { useCallback, type MouseEvent as RMouseEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { SOURCE_REVIEW } from '../data/sourceReview';
 import { type Project, COLOR_MAP } from '../data/projects';
 
 interface Props {
@@ -86,7 +87,7 @@ export default function ProjectCard({ project, index }: Props) {
                 : 'text-red-400 bg-red-500/10'
             }`}
           >
-            {project.status}
+            {SOURCE_REVIEW[project.id]?.label || 'Archivo por verificar'}
           </span>
         </div>
 
@@ -100,15 +101,15 @@ export default function ProjectCard({ project, index }: Props) {
 
         {/* Description */}
         <p className="text-[13px] text-zinc-400 mb-5 leading-relaxed line-clamp-3">
-          {project.description}
+          {SOURCE_REVIEW[project.id]?.summary || project.description}
         </p>
 
         {/* Evidence preview */}
         <div className="mb-5 space-y-1.5">
-          {project.evidence.slice(0, 3).map((ev, i) => (
+          {SOURCE_REVIEW[project.id]?.sources.slice(0, 3).map((ev, i) => (
             <div key={i} className="flex items-start gap-2 text-[11px] text-zinc-500 font-mono">
               <span className={`w-1 h-1 rounded-full ${colors.bg} mt-1.5 shrink-0`} style={{backgroundColor: colors.glow.replace('0.3', '0.8')}} />
-              <span className="line-clamp-1">{ev}</span>
+              <span className="line-clamp-1">{ev.label}</span>
             </div>
           ))}
         </div>
